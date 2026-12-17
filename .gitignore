@@ -1,7 +1,15 @@
 banners_300x90/
 banners_v3_300x90/
 sheets/
+flow_raw/
+.flow-img-runner/
+__pycache__/
+diag_flow.*
+probe_*
+run_flow_v3.mjs
+flow_active.json
 build_v2.py
 build_v3.py
 sources.json
 sources_v3.json
+flow_v3_*.json
