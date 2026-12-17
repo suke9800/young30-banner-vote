@@ -1,4 +1,7 @@
 banners_300x90/
+banners_v3_300x90/
 sheets/
 build_v2.py
+build_v3.py
 sources.json
+sources_v3.json
