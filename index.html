@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>영서티 송년회 현수막 시안 투표 (300×90cm)</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px 14px 100px;
+      background: #0d0f14;
+      color: #f3f4f6;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    }
+    header { max-width: 1120px; margin: 0 auto 20px; }
+    h1 { margin: 0 0 6px; font-size: clamp(22px, 4vw, 30px); color: #fde047; }
+    .sub { margin: 0 0 16px; color: #9ca3af; font-size: 14px; line-height: 1.5; }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tab-btn {
+      border: 1px solid #2d3242;
+      background: #171a23;
+      color: #cbd5e1;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: #fde047; color: #111827; border-color: #fde047; }
+    .panel { display: none; max-width: 1120px; margin: 0 auto; flex-direction: column; gap: 20px; }
+    .panel.active { display: flex; }
+    .card {
+      background: #161922;
+      border: 1px solid #262b3a;
+      border-radius: 14px;
+      padding: 14px;
+      transition: border-color .15s;
+    }
+    .card.picked { border-color: #fb7185; box-shadow: 0 0 0 1px #fb7185; }
+    .card-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      background: #fde047;
+      color: #111827;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .badge.v1 { background: #38bdf8; }
+    .style-name { font-weight: 700; font-size: 15px; flex: 1; min-width: 150px; }
+    .pick-btn {
+      border: 1px solid #374151;
+      background: #1f2432;
+      color: #e5e7eb;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .card.picked .pick-btn { background: #be123c; border-color: #fb7185; color: #fff; }
+    .banner-box {
+      width: 100%;
+      aspect-ratio: 10 / 3;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #090a0d;
+      cursor: zoom-in;
+    }
+    .banner-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .card-foot { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px 14px; font-size: 13px; color: #9ca3af; }
+    .card-foot strong { color: #fef08a; }
+    .dock {
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      max-width: 1120px;
+      margin: 0 auto;
+      background: rgba(17, 20, 28, 0.94);
+      backdrop-filter: blur(10px);
+      border: 1px solid #334155;
+      border-radius: 14px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      z-index: 50;
+    }
+    .dock-text { font-size: 13px; color: #e2e8f0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .copy-btn {
+      background: #fde047;
+      color: #111827;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.92);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal.open { display: flex; }
+    .modal-inner { max-width: 96vw; text-align: center; }
+    .modal-inner img { max-width: 95vw; max-height: 78vh; border-radius: 8px; }
+    .modal-cap { margin-top: 10px; color: #f8fafc; font-size: 15px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🎉 영서티 송년회 현수막 시안 모음 (300×90 cm)</h1>
+    <p class="sub">배너를 누르면 크게 볼 수 있고, 마음에 드는 시안을 <b>🤍 찜하기</b> 한 뒤 하단 버튼으로 카톡에 바로 공유할 수 있습니다.</p>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('v2', this)">🔥 NEW 크리에이티브 병맛 (20종)</button>
+      <button class="tab-btn" onclick="switchTab('v1', this)">👥 1차 단체 캐릭터 버전 (20종)</button>
+    </div>
+  </header>
+
+  <section id="tab-v2" class="panel active">
+        <article class="card" data-key="v2-01" data-label="[NEW #01] 도로공사 LED 전광판 &amp; 황색 주의 표지판">
+          <div class="card-head">
+            <span class="badge">#01</span>
+            <span class="style-name">도로공사 LED 전광판 &amp; 황색 주의 표지판</span>
+            <button class="pick-btn" type="button" onclick="togglePick(event, 'v2-01')">🤍 찜하기</button>
+          </div>
+          <div class="banner-box" onclick="openModal('web_v2/01_traffic_warning_sign.webp', '#01 · 도로공사 LED 전광판 &amp; 황색 주의 표지판', '주의! 영서티 송년회 구역 — 무릎 보호 · 과음 금지 · 젊은 척 주의')">
+            <img src="web_v2/01_traffic_warning_sign.webp" alt="#01" loading="lazy" />
+          </div>
+          <div class="card-foot">
+            <strong>주의! 영서티 송년회 구역</strong>
+            <span>무릎 보호 · 과음 금지 · 젊은 척 주의</span>
+          </div>
+        </article>
+        <article class="card" data-key="v2-02" data-label="[NEW #02] 우주 레이저 고양이 병맛 인터넷 밈">
+          <div class="card-head">
+            <span class="badge">#02</span>
+            <span class="style-name">우주 레이저 고양이 병맛 인터넷 밈</span>
+            <button class="pick-btn" type="button" onclick="togglePick(event, 'v2-02')">🤍 찜하기</button>
+          </div>
+          <div class="banner-box" onclick="openModal('web_v2/02_cat_meme_collage.webp', '#02 · 우주 레이저 고양이 병맛 인터넷 밈', '영서티 송년회 — 아직 청춘이라냥 (허리 삐끗)')">
+            <img src="web_v2/02_cat_meme_collage.webp" alt="#02" loading="lazy" />
+          </div>
+          <div class="card-foot">
+            <strong>영서티 송년회</strong>
+            <span>아직 청춘이라냥 (허리 삐끗)</span>
+          </div>
+        </article>
+        <article class="card" data-key="v2-03" data-label="[NEW #03] 브루탈리스트 스위스 타이포그래피">
+          <div class="card-head">
+            <span class="badge">#03</span>
+            <span class="style-name">브루탈리스트 스위스 타이포그래피</span>
+            <button class="pick-btn" type="button" onclick="togglePick(event, 'v2-03')">🤍 찜하기</button>
+          </div>
+          <div class="banner-box" onclick="openModal('web_v2/03_bold_swiss_typo.webp', '#03 · 브루탈리스트 스위스 타이포그래피', '영서티 송년회 — AGE: 30 · MIND: 22 · LIVER: ERROR')">
+            <img src="web_v2/03_bold_swiss_typo.webp" alt="#03" loading="lazy" />
+          </div>
+          <div class="card-foot">
+            <strong>영서티 송년회</strong>
+            <span>AGE: 30 · MIND: 22 · LIVER: ERROR</span>
+          </div>
+        </article>
+        <article class="card" data-key="v2-04" data-label="[NEW #04] 초대형 레트로 소주병 라벨 &amp; 두꺼비">
+          <div class="card-head">
+            <span class="badge">#04</span>
+            <span class="style-name">초대형 레트로 소주병 라벨 &amp; 두꺼비</span>
+            <button class="pick-btn" type="button" onclick="togglePick(event, 'v2-04')">🤍 찜하기</button>
+          </div>
+          <div class="banner-box" onclick="openModal('web_v2/04_korean_soju_label.webp', '#04 · 초대형 레트로 소주병 라벨 &amp; 두꺼비', '특급 영서티 송년회 — 도수: 서른 살 · 숙취 이틀 보장')">
+            <img src="web_v2/04_korean_soju_label.webp" alt="#04" loading="lazy" />
+          </div>
+          <div class="card-foot">
+            <strong>특급 영서티 송년회</strong>
+            <span>도수: 서른 살 · 숙취 이틀 보장</span>
+          </div>
+        </article>
+        <article class="card" data-key="v2-05" data-label="[NEW #05] 90년대 힙합 스트릿 그라피티 벽화">
+          <div class="card-head">
+            <span class="badge">#05</span>
+            <span class="style-name">90년대 힙합 스트릿 그라피티 벽화</span>
+            <button class="pick-btn" type="button" onclick="togglePick(event, 'v2-05')">🤍 찜하기</button>
+          </div>
+          <div class="banner-box" onclick="openModal('web_v2/05_graffiti_street_wall.webp', '#05 · 90년대 힙합 스트릿 그라피티 벽화', '영서티 송년회 — YOUNG THIRTY NEVER DIES')">
+            <img src="web_v2/05_graffiti_street_wall.webp" alt="#05" loading="lazy" />
+          </div>
+          <div class="card-foot">
+            <strong>영서티 송년회</strong>
+            <span>YOUNG THIRTY NEVER DIES</span>
+          </div>
+        </article>
+        <article class="card" data-key="v2-06" data-label="[NEW #06] 동네 마트 초특가 폭탄 세일 전단지">
+          <div class="card-head">
+            <span class="badge">#06</span>
+            <span class="style-name">동네 마트 초특가 폭탄 세일 전단지</span>
+            <button class="pick-btn" type="button" onclick="togglePick(event, 'v2-06')">🤍 찜하기</button>
+          </div>
+          <div class="banner-box" onclick="openModal('web_v2/06_mart_flyer_sale.webp', '#06 · 동네 마트 초특가 폭탄 세일 전단지', '초특가! 영서티 송년회 대방출 — 체력 매진 임박 · 숙취 무조건 1+1')">
+            <img src="web_v2/06_mart_flyer_sale.webp" alt="#06" loading="lazy" />
+          </div>
+          <div class="card-foot">
+            <strong>초특가! 영서티 송년회 대방출</strong>
+            <span>체력 매진 임박 · 숙취 무조건 1+1</span>
+          </div>
+        </article>
+        <article class="card" data-key="v2-07" data-label="[NEW #07] 8비트 패미컴 레트로 RPG 보스전">
+          <div class="card-head">
+            <span class="badge">#07</span>
+            <span class="style-name">8비트 패미컴 레트로 RPG 보스전</span>
+            <button class="pick-btn" type="button" onclick="togglePick(event, 'v2-07')">🤍 찜하기</button>
+          </div>
+          <div class="banner-box" onclick="openModal('web_v2/07_pixel_rpg_boss.webp', '#07 · 8비트 패미컴 레트로 RPG 보스전', '영서티 송년회 — 야생의 서른이(가) 나타났다!')">
+            <img src="web_v2/07_pixel_rpg_boss.webp" alt="#07" loading="lazy" />
+          </div>
+          <div class="card-foot">
+            <strong>영서티 송년회</strong>
+            <span>야생의 서른이(가) 나타났다!</span>
+          </div>
+        </article>
+        <article class="card" data-key="v2-08" data-label="[NEW #08] 살바도르 달리 녹아내리는 초현실주의 명화">
+          <div class="card-head">
+            <span class="badge">#08</span>
+            <span class="style-name">살바도르 달리 녹아내리는 초현실주의 명화</span>
+            <button class="pick-btn" type="button" onclick="togglePick(event, 'v2-08')">🤍 찜하기</button>
+          </div>
+          <div class="banner-box" onclick="openModal('web_v2/08_surreal_dali_melting.webp', '#08 · 살바도르 달리 녹아내리는 초현실주의 명화', '영서티 송년회 — 시간은 녹아도 마음은 아직 20대')">
+            <img src="web_v2/08_surreal_dali_melting.webp" alt="#08" loading="lazy" />
+          </div>
+          <div class="card-foot">
+            <strong>영서티 송년회</strong>
+            <span>시간은 녹아도 마음은 아직 20대</span>
+          </div>
+        </article>
+        <article class="card" data-key="v2-09" data-label="[NEW #09] 홍콩/을지로 레트로 네온사인 간판">
+          <div class="card-head">
+            <span class="badge">#09</span>
+            <span class="style-name">홍콩/을지로 레트로 네온사인 간판</span>
+            <button class="pick-btn" type="button" onclick="togglePick(event, 'v2-09')">🤍 찜하기</button>
+          </div>
+          <div class="banner-box" onclick="openModal('web_v2/09_neon_bar_sign.webp', '#09 · 홍콩/을지로 레트로 네온사인 간판', '영서티 송년회 — 오늘만은 20대 영업중')">
+            <img src="web_v2/09_neon_bar_sign.webp" alt="#09" loading="lazy" />
+          </div>
+          <div class="card-foot">
+            <strong>영서티 송년회</strong>
+            <span>오늘만은 20대 영업중</span>
+          </div>
+        </article>
+        <article class="card" data-key="v2-10" data-label="[NEW #10] 바시티 재킷 자수 와펜 &amp; 패치 콜라주">
+          <div class="card-head">
+            <span class="badge">#10</span>
+            <span class="style-name">바시티 재킷 자수 와펜 &amp; 패치 콜라주</span>
+            <button class="pick-btn" type="button" onclick="togglePick(event, 'v2-10')">🤍 찜하기</button>
+          </div>
+          <div class="banner-box" onclick="openModal('web_v2/10_embroidery_patch.webp', '#10 · 바시티 재킷 자수 와펜 &amp; 패치 콜라주', '영서티 송년회 — CLUB YOUNG THIRTY')">
+            <img src="web_v2/10_embroidery_patch.webp" alt="#10" loading="lazy" />
+          </div>
+          <div class="card-foot">
+            <strong>영서티 송년회</strong>
+            <span>CLUB YOUNG THIRTY</span>
+          </div>
+        </article>
+        <article class="card" data-key="v2-11" data-label="[NEW #11] 약국 알약 패키지 &amp; 처방전 그래픽">
+          <div class="card-head">
+            <span class="badge">#11</span>
+            <span class="style-name">약국 알약 패키지 &amp; 처방전 그래픽</span>
+            <button class="pick-btn" type="button" onclick="togglePick(event, 'v2-11')">🤍 찜하기</button>
+          </div>
+          <div class="banner-box" onclick="openModal('web_v2/11_medicine_box_design.webp', '#11 · 약국 알약 패키지 &amp; 처방전 그래픽', '영서티 송년회 — 효능·효과: 급성 나이 부정 및 숙취')">
+            <img src="web_v2/11_medicine_box_design.webp" alt="#11" loading="lazy" />
+          </div>
+          <div class="card-foot">
+            <strong>영서티 송년회</strong>
+            <span>효능·효과: 급성 나이 부정 및 숙취</span>
+          </div>
+        </article>
+        <article class="card" data-key="v2-12" data-label="[NEW #12] 펑크 록 다다이즘 잡지 랜섬노트 콜라주">
+          <div class="card-head">
+            <span class="badge">#12</span>
+            <span class="style-name">펑크 록 다다이즘 잡지 랜섬노트 콜라주</span>
+            <button class="pick-btn" type="button" onclick="togglePick(event, 'v2-12')">🤍 찜하기</button>
+          </div>
+          <div class="banner-box" onclick="openModal('web_v2/12_paper_cutout_dada.webp', '#12 · 펑크 록 다다이즘 잡지 랜섬노트 콜라주', '영서티 송년회 — 우린 아직 힙하다니까?!')">
+            <img src="web_v2/12_paper_cutout_dada.webp" alt="#12" loading="lazy" />
+          </div>
+          <div class="card-foot">
+            <strong>영서티 송년회</strong>
+            <span>우린 아직 힙하다니까?!</span>
+          </div>
+        </article>
+        <article class="card" data-key="v2-13" data-label="[NEW #13] 파스텔 아이소메트릭 3D 미니어처 술상">
+          <div class="card-head">
+            <span class="badge">#13</span>
+            <span class="style-name">파스텔 아이소메트릭 3D 미니어처 술상</span>
+            <button class="pick-btn" type="button" onclick="togglePick(event, 'v2-13')">🤍 찜하기</button>
+          </div>
+          <div class="banner-box" onclick="openModal('web_v2/13_isometric_3d_party_table.webp', '#13 · 파스텔 아이소메트릭 3D 미니어처 술상', '영서티 송년회 — 안주는 푸짐하게 체력은 바닥나게')">
+            <img src="web_v2/13_isometric_3d_party_table.webp" alt="#13" loading="lazy" />
+          </div>
+          <div class="card-foot">
+            <strong>영서티 송년회</strong>
+            <span>안주는 푸짐하게 체력은 바닥나게</span>
+          </div>
+        </article>
+        <article class="card" data-key="v2-14" data-label="[NEW #14] 서울 지하철 노선도 패러디">
+          <div class="card-head">
+            <span class="badge">#14</span>
+            <span class="style-name">서울 지하철 노선도 패러디</span>
+            <button class="pick-btn" type="button" onclick="togglePick(event, 'v2-14')">🤍 찜하기</button>
+          </div>
+          <div class="banner-box" onclick="openModal('web_v2/14_korean_bus_destination.webp', '#14 · 서울 지하철 노선도 패러디', '영서티 송년회 — 이번 역은 영서티 · 하차 불가')">
+            <img src="web_v2/14_korean_bus_destination.webp" alt="#14" loading="lazy" />
+          </div>
+          <div class="card-foot">
+            <strong>영서티 송년회</strong>
+            <span>이번 역은 영서티 · 하차 불가</span>
+          </div>
+        </article>
+        <article class="card" data-key="v2-15" data-label="[NEW #15] 홍콩 무협영화 금박 붓글씨 현판">
+          <div class="card-head">
+            <span class="badge">#15</span>
+            <span class="style-name">홍콩 무협영화 금박 붓글씨 현판</span>
+            <button class="pick-btn" type="button" onclick="togglePick(event, 'v2-15')">🤍 찜하기</button>
+          </div>
+          <div class="banner-box" onclick="openModal('web_v2/15_chinese_wuxia_scroll.webp', '#15 · 홍콩 무협영화 금박 붓글씨 현판', '천하제일 영서티 송년회 — 간(肝)을 버리고 의리를 취하라')">
+            <img src="web_v2/15_chinese_wuxia_scroll.webp" alt="#15" loading="lazy" />
+          </div>
+          <div class="card-foot">
+            <strong>천하제일 영서티 송년회</strong>
+            <span>간(肝)을 버리고 의리를 취하라</span>
+          </div>
+        </article>
+        <article class="card" data-key="v2-16" data-label="[NEW #16] 공학 청사진 블루프린트 설계도면">
+          <div class="card-head">
+            <span class="badge">#16</span>
+            <span class="style-name">공학 청사진 블루프린트 설계도면</span>
+            <button class="pick-btn" type="button" onclick="togglePick(event, 'v2-16')">🤍 찜하기</button>
+          </div>
+          <div class="banner-box" onclick="openModal('web_v2/16_blueprint_schematic.webp', '#16 · 공학 청사진 블루프린트 설계도면', '영서티 송년회 — PROJECT: YOUNG THIRTY SPEC')">
+            <img src="web_v2/16_blueprint_schematic.webp" alt="#16" loading="lazy" />
+          </div>
+          <div class="card-foot">
+            <strong>영서티 송년회</strong>
+            <span>PROJECT: YOUNG THIRTY SPEC</span>
+          </div>
+        </article>
+        <article class="card" data-key="v2-17" data-label="[NEW #17] 1930년대 빈티지 러버호스 흑백 카툰">
+          <div class="card-head">
+            <span class="badge">#17</span>
+            <span class="style-name">1930년대 빈티지 러버호스 흑백 카툰</span>
+            <button class="pick-btn" type="button" onclick="togglePick(event, 'v2-17')">🤍 찜하기</button>
+          </div>
+          <div class="banner-box" onclick="openModal('web_v2/17_rubber_hose_1930s.webp', '#17 · 1930년대 빈티지 러버호스 흑백 카툰', '영서티 송년회 — 신나는 서른 살의 대모험!')">
+            <img src="web_v2/17_rubber_hose_1930s.webp" alt="#17" loading="lazy" />
+          </div>
+          <div class="card-foot">
+            <strong>영서티 송년회</strong>
+            <span>신나는 서른 살의 대모험!</span>
+          </div>
+        </article>
+        <article class="card" data-key="v2-18" data-label="[NEW #18] 중세 타로카드 금박 오컬트 배너">
+          <div class="card-head">
+            <span class="badge">#18</span>
+            <span class="style-name">중세 타로카드 금박 오컬트 배너</span>
+            <button class="pick-btn" type="button" onclick="togglePick(event, 'v2-18')">🤍 찜하기</button>
+          </div>
+          <div class="banner-box" onclick="openModal('web_v2/18_tarot_mystic_gold.webp', '#18 · 중세 타로카드 금박 오컬트 배너', '영서티 송년회 — THE YOUNG THIRTY · 운명의 술자리')">
+            <img src="web_v2/18_tarot_mystic_gold.webp" alt="#18" loading="lazy" />
+          </div>
+          <div class="card-foot">
+            <strong>영서티 송년회</strong>
+            <span>THE YOUNG THIRTY · 운명의 술자리</span>
+          </div>
+        </article>
+        <article class="card" data-key="v2-19" data-label="[NEW #19] Y2K 홀로그램 노트북 스티커 밤">
+          <div class="card-head">
+            <span class="badge">#19</span>
+            <span class="style-name">Y2K 홀로그램 노트북 스티커 밤</span>
+            <button class="pick-btn" type="button" onclick="togglePick(event, 'v2-19')">🤍 찜하기</button>
+          </div>
+          <div class="banner-box" onclick="openModal('web_v2/19_sticker_bomb_y2k.webp', '#19 · Y2K 홀로그램 노트북 스티커 밤', '영서티 송년회 — YOUNG THIRTY STICKER PACK')">
+            <img src="web_v2/19_sticker_bomb_y2k.webp" alt="#19" loading="lazy" />
+          </div>
+          <div class="card-foot">
+            <strong>영서티 송년회</strong>
+            <span>YOUNG THIRTY STICKER PACK</span>
+          </div>
+        </article>
+        <article class="card" data-key="v2-20" data-label="[NEW #20] 초대형 술집 감열지 영수증 디자인">
+          <div class="card-head">
+            <span class="badge">#20</span>
+            <span class="style-name">초대형 술집 감열지 영수증 디자인</span>
+            <button class="pick-btn" type="button" onclick="togglePick(event, 'v2-20')">🤍 찜하기</button>
+          </div>
+          <div class="banner-box" onclick="openModal('web_v2/20_receipt_thermal_paper.webp', '#20 · 초대형 술집 감열지 영수증 디자인', '영서티 송년회 — 교환·환불 불가 (나이 포함)')">
+            <img src="web_v2/20_receipt_thermal_paper.webp" alt="#20" loading="lazy" />
+          </div>
+          <div class="card-foot">
+            <strong>영서티 송년회</strong>
+            <span>교환·환불 불가 (나이 포함)</span>
+          </div>
+        </article></section>
+  <section id="tab-v1" class="panel">
+        <article class="card" data-key="v1-01" data-label="[1차 #01] 르네상스 고전 유화 (최후의 만찬)">
+          <div class="card-head">
+            <span class="badge v1">#01</span>
+            <span class="style-name">르네상스 고전 유화 (최후의 만찬)</span>
+            <button class="pick-btn" type="button" onclick="togglePick(event, 'v1-01')">🤍 찜하기</button>
+          </div>
+          <div class="banner-box" onclick="openModal('web_v1/01_last_supper_renaissance.webp', '1차 #01 · 르네상스 고전 유화 (최후의 만찬)', '최후의 만찬 : 아직 20대라 우기는 12인')">
+            <img src="web_v1/01_last_supper_renaissance.webp" alt="v1 #01" loading="lazy" />
+          </div>
+          <div class="card-foot">
+            <strong>최후의 만찬 : 아직 20대라 우기는 12인</strong>
+          </div>
+        </article>
+        <article class="card" data-key="v1-02" data-label="[1차 #02] 90년대 한국 동네 길거리 촌빨 현수막">
+          <div class="card-head">
+            <span class="badge v1">#02</span>
+            <span class="style-name">90년대 한국 동네 길거리 촌빨 현수막</span>
+            <button class="pick-btn" type="button" onclick="togglePick(event, 'v1-02')">🤍 찜하기</button>
+          </div>
+          <div class="banner-box" onclick="openModal('web_v1/02_korean_street_banner_tacky.webp', '1차 #02 · 90년대 한국 동네 길거리 촌빨 현수막', '경축! 12명 전원 서른 돌파')">
+            <img src="web_v1/02_korean_street_banner_tacky.webp" alt="v1 #02" loading="lazy" />
+          </div>
+          <div class="card-foot">
+            <strong>경축! 12명 전원 서른 돌파</strong>
+          </div>
+        </article>
+        <article class="card" data-key="v1-03" data-label="[1차 #03] 2000년대 그림판 발퀄 병맛 웹툰">
+          <div class="card-head">
+            <span class="badge v1">#03</span>
+            <span class="style-name">2000년대 그림판 발퀄 병맛 웹툰</span>
+            <button class="pick-btn" type="button" onclick="togglePick(event, 'v1-03')">🤍 찜하기</button>
+          </div>
+          <div class="banner-box" onclick="openModal('web_v1/03_ms_paint_byeongmat.webp', '1차 #03 · 2000년대 그림판 발퀄 병맛 웹툰', '아직 젊은데 왜 허리가 아프지')">
+            <img src="web_v1/03_ms_paint_byeongmat.webp" alt="v1 #03" loading="lazy" />
+          </div>
+          <div class="card-foot">
+            <strong>아직 젊은데 왜 허리가 아프지</strong>
+          </div>
+        </article>
+        <article class="card" data-key="v1-04" data-label="[1차 #04] 90년대 16비트 오락실 격투게임">
+          <div class="card-head">
+            <span class="badge v1">#04</span>
+            <span class="style-name">90년대 16비트 오락실 격투게임</span>
+            <button class="pick-btn" type="button" onclick="togglePick(event, 'v1-04')">🤍 찜하기</button>
+          </div>
+          <div class="banner-box" onclick="openModal('web_v1/04_90s_arcade_fighting.webp', '1차 #04 · 90년대 16비트 오락실 격투게임', 'YOUNG THIRTY FIGHTER XII')">
+            <img src="web_v1/04_90s_arcade_fighting.webp" alt="v1 #04" loading="lazy" />
+          </div>
+          <div class="card-foot">
+            <strong>YOUNG THIRTY FIGHTER XII</strong>
+          </div>
+        </article>
+        <article class="card" data-key="v1-05" data-label="[1차 #05] 조선시대 김홍도 풍속화 · 전통 민화">
+          <div class="card-head">
+            <span class="badge v1">#05</span>
+            <span class="style-name">조선시대 김홍도 풍속화 · 전통 민화</span>
+            <button class="pick-btn" type="button" onclick="togglePick(event, 'v1-05')">🤍 찜하기</button>
+          </div>
+          <div class="banner-box" onclick="openModal('web_v1/05_joseon_minhwa.webp', '1차 #05 · 조선시대 김홍도 풍속화 · 전통 민화', '삼십세 12도령 연말 주연도')">
+            <img src="web_v1/05_joseon_minhwa.webp" alt="v1 #05" loading="lazy" />
+          </div>
+          <div class="card-foot">
+            <strong>삼십세 12도령 연말 주연도</strong>
+          </div>
+        </article>
+        <article class="card" data-key="v1-06" data-label="[1차 #06] 사이버펑크 2099 네온 디스토피아">
+          <div class="card-head">
+            <span class="badge v1">#06</span>
+            <span class="style-name">사이버펑크 2099 네온 디스토피아</span>
+            <button class="pick-btn" type="button" onclick="togglePick(event, 'v1-06')">🤍 찜하기</button>
+          </div>
+          <div class="banner-box" onclick="openModal('web_v1/06_cyberpunk_neon_2099.webp', '1차 #06 · 사이버펑크 2099 네온 디스토피아', 'WARNING: 영서티 12인 집결')">
+            <img src="web_v1/06_cyberpunk_neon_2099.webp" alt="v1 #06" loading="lazy" />
+          </div>
+          <div class="card-foot">
+            <strong>WARNING: 영서티 12인 집결</strong>
+          </div>
+        </article>
+        <article class="card" data-key="v1-07" data-label="[1차 #07] 7080 충무로 극장 간판 느와르 액션">
+          <div class="card-head">
+            <span class="badge v1">#07</span>
+            <span class="style-name">7080 충무로 극장 간판 느와르 액션</span>
+            <button class="pick-btn" type="button" onclick="togglePick(event, 'v1-07')">🤍 찜하기</button>
+          </div>
+          <div class="banner-box" onclick="openModal('web_v1/07_70s_retro_movie_poster.webp', '1차 #07 · 7080 충무로 극장 간판 느와르 액션', '남자 12명, 간(肝)은 울지 않는다')">
+            <img src="web_v1/07_70s_retro_movie_poster.webp" alt="v1 #07" loading="lazy" />
+          </div>
+          <div class="card-foot">
+            <strong>남자 12명, 간(肝)은 울지 않는다</strong>
+          </div>
+        </article>
+        <article class="card" data-key="v1-08" data-label="[1차 #08] 현대 한국 헌터 판타지 웹툰 표지">
+          <div class="card-head">
+            <span class="badge v1">#08</span>
+            <span class="style-name">현대 한국 헌터 판타지 웹툰 표지</span>
+            <button class="pick-btn" type="button" onclick="togglePick(event, 'v1-08')">🤍 찜하기</button>
+          </div>
+          <div class="banner-box" onclick="openModal('web_v1/08_korean_webtoon_action.webp', '1차 #08 · 현대 한국 헌터 판타지 웹툰 표지', '나 혼자만 서른 살? 아니, 12명 다 서른')">
+            <img src="web_v1/08_korean_webtoon_action.webp" alt="v1 #08" loading="lazy" />
+          </div>
+          <div class="card-foot">
+            <strong>나 혼자만 서른 살? 아니, 12명 다 서른</strong>
+          </div>
+        </article>
+        <article class="card" data-key="v1-09" data-label="[1차 #09] 에도 시대 일본 우키요에 목판화">
+          <div class="card-head">
+            <span class="badge v1">#09</span>
+            <span class="style-name">에도 시대 일본 우키요에 목판화</span>
+            <button class="pick-btn" type="button" onclick="togglePick(event, 'v1-09')">🤍 찜하기</button>
+          </div>
+          <div class="banner-box" onclick="openModal('web_v1/09_japanese_ukiyoe.webp', '1차 #09 · 에도 시대 일본 우키요에 목판화', '서른의 거친 파도, 12인의 술배')">
+            <img src="web_v1/09_japanese_ukiyoe.webp" alt="v1 #09" loading="lazy" />
+          </div>
+          <div class="card-foot">
+            <strong>서른의 거친 파도, 12인의 술배</strong>
+          </div>
+        </article>
+        <article class="card" data-key="v1-10" data-label="[1차 #10] 아드만 스타일 3D 클레이메이션">
+          <div class="card-head">
+            <span class="badge v1">#10</span>
+            <span class="style-name">아드만 스타일 3D 클레이메이션</span>
+            <button class="pick-btn" type="button" onclick="togglePick(event, 'v1-10')">🤍 찜하기</button>
+          </div>
+          <div class="banner-box" onclick="openModal('web_v1/10_claymation_stopmotion.webp', '1차 #10 · 아드만 스타일 3D 클레이메이션', '서른 살 12명 뭉치면 대환장')">
+            <img src="web_v1/10_claymation_stopmotion.webp" alt="v1 #10" loading="lazy" />
+          </div>
+          <div class="card-foot">
+            <strong>서른 살 12명 뭉치면 대환장</strong>
+          </div>
+        </article>
+        <article class="card" data-key="v1-11" data-label="[1차 #11] 90년대 한국 일간지 긴급 속보 호외">
+          <div class="card-head">
+            <span class="badge v1">#11</span>
+            <span class="style-name">90년대 한국 일간지 긴급 속보 호외</span>
+            <button class="pick-btn" type="button" onclick="togglePick(event, 'v1-11')">🤍 찜하기</button>
+          </div>
+          <div class="banner-box" onclick="openModal('web_v1/11_newspaper_tabloid.webp', '1차 #11 · 90년대 한국 일간지 긴급 속보 호외', '[속보] 30살 남자 12명, 아직 MZ 주장')">
+            <img src="web_v1/11_newspaper_tabloid.webp" alt="v1 #11" loading="lazy" />
+          </div>
+          <div class="card-foot">
+            <strong>[속보] 30살 남자 12명, 아직 MZ 주장</strong>
+          </div>
+        </article>
+        <article class="card" data-key="v1-12" data-label="[1차 #12] 1960년대 리히텐슈타인 팝아트 만화">
+          <div class="card-head">
+            <span class="badge v1">#12</span>
+            <span class="style-name">1960년대 리히텐슈타인 팝아트 만화</span>
+            <button class="pick-btn" type="button" onclick="togglePick(event, 'v1-12')">🤍 찜하기</button>
+          </div>
+          <div class="banner-box" onclick="openModal('web_v1/12_american_popart_comic.webp', '1차 #12 · 1960년대 리히텐슈타인 팝아트 만화', 'WHAT?! 벌써 서른이라고?!')">
+            <img src="web_v1/12_american_popart_comic.webp" alt="v1 #12" loading="lazy" />
+          </div>
+          <div class="card-foot">
+            <strong>WHAT?! 벌써 서른이라고?!</strong>
+          </div>
+        </article>
+        <article class="card" data-key="v1-13" data-label="[1차 #13] 3D 디자이너 아트토이 컬렉션">
+          <div class="card-head">
+            <span class="badge v1">#13</span>
+            <span class="style-name">3D 디자이너 아트토이 컬렉션</span>
+            <button class="pick-btn" type="button" onclick="togglePick(event, 'v1-13')">🤍 찜하기</button>
+          </div>
+          <div class="banner-box" onclick="openModal('web_v1/13_3d_pixar_toy.webp', '1차 #13 · 3D 디자이너 아트토이 컬렉션', '영서티 12종 한정판 컬렉션')">
+            <img src="web_v1/13_3d_pixar_toy.webp" alt="v1 #13" loading="lazy" />
+          </div>
+          <div class="card-foot">
+            <strong>영서티 12종 한정판 컬렉션</strong>
+          </div>
+        </article>
+        <article class="card" data-key="v1-14" data-label="[1차 #14] 1970년대 사이키델릭 록 포스터">
+          <div class="card-head">
+            <span class="badge v1">#14</span>
+            <span class="style-name">1970년대 사이키델릭 록 포스터</span>
+            <button class="pick-btn" type="button" onclick="togglePick(event, 'v1-14')">🤍 찜하기</button>
+          </div>
+          <div class="banner-box" onclick="openModal('web_v1/14_psychedelic_70s_rock.webp', '1차 #14 · 1970년대 사이키델릭 록 포스터', 'YOUNG 30 ROCKS! 12인의 광란')">
+            <img src="web_v1/14_psychedelic_70s_rock.webp" alt="v1 #14" loading="lazy" />
+          </div>
+          <div class="card-foot">
+            <strong>YOUNG 30 ROCKS! 12인의 광란</strong>
+          </div>
+        </article>
+        <article class="card" data-key="v1-15" data-label="[1차 #15] 1920년대 소련 구성주의 선전 포스터">
+          <div class="card-head">
+            <span class="badge v1">#15</span>
+            <span class="style-name">1920년대 소련 구성주의 선전 포스터</span>
+            <button class="pick-btn" type="button" onclick="togglePick(event, 'v1-15')">🤍 찜하기</button>
+          </div>
+          <div class="banner-box" onclick="openModal('web_v1/15_soviet_constructivism.webp', '1차 #15 · 1920년대 소련 구성주의 선전 포스터', '동지들이여! 30대를 부정하라!')">
+            <img src="web_v1/15_soviet_constructivism.webp" alt="v1 #15" loading="lazy" />
+          </div>
+          <div class="card-foot">
+            <strong>동지들이여! 30대를 부정하라!</strong>
+          </div>
+        </article>
+        <article class="card" data-key="v1-16" data-label="[1차 #16] 1980년대 복고풍 약국 자양강장제 광고">
+          <div class="card-head">
+            <span class="badge v1">#16</span>
+            <span class="style-name">1980년대 복고풍 약국 자양강장제 광고</span>
+            <button class="pick-btn" type="button" onclick="togglePick(event, 'v1-16')">🤍 찜하기</button>
+          </div>
+          <div class="banner-box" onclick="openModal('web_v1/16_korean_pharmacy_ad.webp', '1차 #16 · 1980년대 복고풍 약국 자양강장제 광고', '30살 12인 피로회복 대작전!')">
+            <img src="web_v1/16_korean_pharmacy_ad.webp" alt="v1 #16" loading="lazy" />
+          </div>
+          <div class="card-foot">
+            <strong>30살 12인 피로회복 대작전!</strong>
+          </div>
+        </article>
+        <article class="card" data-key="v1-17" data-label="[1차 #17] 80년대 헤비메탈 크롬 앨범 커버">
+          <div class="card-head">
+            <span class="badge v1">#17</span>
+            <span class="style-name">80년대 헤비메탈 크롬 앨범 커버</span>
+            <button class="pick-btn" type="button" onclick="togglePick(event, 'v1-17')">🤍 찜하기</button>
+          </div>
+          <div class="banner-box" onclick="openModal('web_v1/17_heavy_metal_album.webp', '1차 #17 · 80년대 헤비메탈 크롬 앨범 커버', 'THIRTY IS NOT OLD')">
+            <img src="web_v1/17_heavy_metal_album.webp" alt="v1 #17" loading="lazy" />
+          </div>
+          <div class="card-foot">
+            <strong>THIRTY IS NOT OLD</strong>
+          </div>
+        </article>
+        <article class="card" data-key="v1-18" data-label="[1차 #18] 유치원생 크레파스 스케치북 그림일기">
+          <div class="card-head">
+            <span class="badge v1">#18</span>
+            <span class="style-name">유치원생 크레파스 스케치북 그림일기</span>
+            <button class="pick-btn" type="button" onclick="togglePick(event, 'v1-18')">🤍 찜하기</button>
+          </div>
+          <div class="banner-box" onclick="openModal('web_v1/18_kids_crayon_drawing.webp', '1차 #18 · 유치원생 크레파스 스케치북 그림일기', '삼촌들 열두명 송년회 날')">
+            <img src="web_v1/18_kids_crayon_drawing.webp" alt="v1 #18" loading="lazy" />
+          </div>
+          <div class="card-foot">
+            <strong>삼촌들 열두명 송년회 날</strong>
+          </div>
+        </article>
+        <article class="card" data-key="v1-19" data-label="[1차 #19] 2000년대 윈도우98 + 싸이월드 미니룸">
+          <div class="card-head">
+            <span class="badge v1">#19</span>
+            <span class="style-name">2000년대 윈도우98 + 싸이월드 미니룸</span>
+            <button class="pick-btn" type="button" onclick="togglePick(event, 'v1-19')">🤍 찜하기</button>
+          </div>
+          <div class="banner-box" onclick="openModal('web_v1/19_y2k_cyworld_windows98.webp', '1차 #19 · 2000년대 윈도우98 + 싸이월드 미니룸', '★~영서티 12인 2026 송년회~★')">
+            <img src="web_v1/19_y2k_cyworld_windows98.webp" alt="v1 #19" loading="lazy" />
+          </div>
+          <div class="card-foot">
+            <strong>★~영서티 12인 2026 송년회~★</strong>
+          </div>
+        </article>
+        <article class="card" data-key="v1-20" data-label="[1차 #20] VOGUE/GQ 하이패션 럭셔리 갭모에">
+          <div class="card-head">
+            <span class="badge v1">#20</span>
+            <span class="style-name">VOGUE/GQ 하이패션 럭셔리 갭모에</span>
+            <button class="pick-btn" type="button" onclick="togglePick(event, 'v1-20')">🤍 찜하기</button>
+          </div>
+          <div class="banner-box" onclick="openModal('web_v1/20_luxury_fashion_magazine.webp', '1차 #20 · VOGUE/GQ 하이패션 럭셔리 갭모에', 'YOUNG THIRTY — THE 12 ICONS')">
+            <img src="web_v1/20_luxury_fashion_magazine.webp" alt="v1 #20" loading="lazy" />
+          </div>
+          <div class="card-foot">
+            <strong>YOUNG THIRTY — THE 12 ICONS</strong>
+          </div>
+        </article></section>
+
+  <div class="dock">
+    <div id="dock-text" class="dock-text">찜한 시안 없음 (마음에 드는 시안의 찜하기를 눌러보세요!)</div>
+    <button class="copy-btn" onclick="copyPicks()">📋 내 픽 복사하기</button>
+  </div>
+
+  <div id="modal" class="modal" onclick="this.classList.remove('open')">
+    <div class="modal-inner">
+      <img id="modal-img" src="" alt="" />
+      <div id="modal-cap" class="modal-cap"></div>
+    </div>
+  </div>
+
+  <script>
+    const picks = new Set(JSON.parse(localStorage.getItem('y30_picks') || '[]'));
+    function syncUI() {
+      document.querySelectorAll('.card').forEach(c => {
+        const k = c.dataset.key;
+        const on = picks.has(k);
+        c.classList.toggle('picked', on);
+        c.querySelector('.pick-btn').textContent = on ? '❤️ 찜함' : '🤍 찜하기';
+      });
+      const labels = [...picks].map(k => document.querySelector(`[data-key="${k}"]`)?.dataset.label).filter(Boolean);
+      document.getElementById('dock-text').textContent = labels.length
+        ? `내 픽 (${labels.length}개): ` + labels.join(', ')
+        : '찜한 시안 없음 (마음에 드는 시안의 찜하기를 눌러보세요!)';
+    }
+    function togglePick(e, k) {
+      e.stopPropagation();
+      picks.has(k) ? picks.delete(k) : picks.add(k);
+      localStorage.setItem('y30_picks', JSON.stringify([...picks]));
+      syncUI();
+    }
+    function copyPicks() {
+      const labels = [...picks].map(k => document.querySelector(`[data-key="${k}"]`)?.dataset.label).filter(Boolean);
+      const txt = labels.length
+        ? '영서티 송년회 현수막 내 픽:\n' + labels.map(l => '- ' + l).join('\n')
+        : '아직 찜한 현수막이 없습니다!';
+      navigator.clipboard?.writeText(txt).then(() => alert('클립보드에 복사했습니다! 카톡방에 붙여넣기 하세요.'));
+    }
+    function switchTab(id, btn) {
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + id).classList.add('active');
+      btn.classList.add('active');
+    }
+    function openModal(src, title, sub) {
+      document.getElementById('modal-img').src = src;
+      document.getElementById('modal-cap').textContent = title + ' — ' + sub;
+      document.getElementById('modal').classList.add('open');
+    }
+    syncUI();
+  </script>
+</body>
+</html>
